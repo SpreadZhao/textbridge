@@ -9,8 +9,8 @@ Use this skill for Android work in the TextBridge repository.
 
 ## Environment
 
-- Enter the repository root environment with `nix develop` or `direnv allow`.
-- The default shell is the full TextBridge development environment: Python server tools, Fcitx5 addon tools, JDK, Gradle, Android SDK, platform-tools, `android-cli`, and project Android skills.
+- Run `nix develop path:.#android` from the repository root for Android work. The root `.envrc` loads only the desktop shell.
+- `nix develop path:.` opens the same Android shell. It includes the desktop tools, JDK 17, Gradle, the Android SDK, platform-tools, `android-cli` and project Android skills.
 - The production outputs stay separate from the development shell. NixOS consumers should use the package/module outputs; Android development-only tools are not part of the server or Fcitx5 package closures.
 - Android skills are installed by the dev shell from a pinned fixed-output source, not from a flake input. This keeps downstream NixOS `flake.lock` files from inheriting Android skills when they only consume TextBridge products.
 - This project has no Gradle wrapper; use the shell's `gradle` package.
